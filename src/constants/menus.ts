@@ -7,7 +7,9 @@ import {
   BsPeople, 
   BsShieldLock, 
   BsHospital,
-  BsJournalMedical
+  BsJournalMedical,
+  BsCheckCircle,
+  BsPersonCircle
 } from 'react-icons/bs';
 
 // Definimos los roles válidos en el sistema
@@ -26,30 +28,33 @@ export interface MenuItem {
 export const roleMenus: Record<UserRole, MenuItem[]> = {
 ADMIN: [
     { id: 'turnos', label: 'Turnos', icon: BsCalendarCheck,path: '/turnos' },
-    { id: 'medicos', label: 'Médicos', icon: BsPeople,path: '#' },
-    { id: 'pacientes', label: 'Pacientes', icon: BsHeartPulse,path: '#' },
+    { id: 'horarios-atencion', label: 'Horarios de Atención', icon: BsCheckCircle,path: '/horarioAtencion' },
+    { id: 'medicos', label: 'Médicos', icon: BsPeople,path: '/medicos' },
+    { id: 'pacientes', label: 'Pacientes', icon: BsHeartPulse,path: '/pacientes' },
     { id: 'usuarios', label: 'Usuarios del Sistema', icon: BsShieldLock,path: '#' },
     { id: 'especialidades', label: 'Especialidades', icon: BsHospital,path: '#' },
-    { id: 'obra-social', label: 'Obras Sociales', icon: BsCapsule,path: '#' },
+    { id: 'obra-social', label: 'Obras Sociales', icon: BsCapsule, path: '/obras-sociales' },
   ],
   
 RECEPCIONISTA: [
-    { id: 'turnos', label: 'Turnos', icon: BsCalendarCheck,path: '#' },
-    { id: 'medicos', label: 'Médicos', icon: BsPeople,path: '#' },
-    { id: 'pacientes', label: 'Pacientes', icon: BsHeartPulse,path: '#' },
+    { id: 'turnos', label: 'Turnos', icon: BsCalendarCheck,path: '/turnos' },
+    { id: 'horarios-atencion', label: 'Horarios de Atención', icon: BsCheckCircle,path: '/horarioAtencion' },
+    { id: 'medicos', label: 'Médicos', icon: BsPeople,path: '/medicos' },  
+    { id: 'pacientes', label: 'Pacientes', icon: BsHeartPulse,path: '/pacientes' },
     { id: 'especialidades', label: 'Especialidades', icon: BsHospital,path: '#' },
-    { id: 'obra-social', label: 'Obras Sociales', icon: BsCapsule,path: '#' },
+    { id: 'obra-social', label: 'Obras Sociales', icon: BsCapsule, path: '/obras-sociales' },
   ],
 
   MEDICO: [
     { id: 'turnos', label: 'Mis Turnos', icon: BsCalendarCheck,path: '#' },
+    { id: 'horarios-atencion', label: 'Horarios de Atención', icon: BsCheckCircle,path: '/horarioAtencion' },
     { id: 'pacientes', label: 'Pacientes', icon: BsHeartPulse,path: '#' },
     { id: 'consultas', label: 'Consultas Médicas', icon: BsJournalMedical,path: '#' },
     { id: 'historias-clinicas', label: 'Historia Clínica', icon: BsFileEarmarkText,path: '#' },
   ],
 
   PACIENTE: [
-     { id: 'turnos', label: 'Mis Turnos', icon: BsCalendarCheck,path: '#' },
-    { id: 'pacientes', label: 'Pacientes', icon: BsHeartPulse,path: '#' },
+    { id: 'mis-turnos', label: 'Mis Turnos', icon: BsCalendarCheck, path: '/mis-turnos' },
+    { id: 'mi-perfil', label: 'Mi Perfil', icon: BsPersonCircle, path: '/mi-perfil' },
   ]
 };
